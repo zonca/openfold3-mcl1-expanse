@@ -1,0 +1,11 @@
+# Runtime dirs
+env/
+work/
+outputs/
+outputs_smoke/
+logs/
+checkpoints/
+
+# Secrets / local config
+*.local
+.env

@@ -1,0 +1,27 @@
+# OpenFold3 MCL1 ensemble runner config for SDSC Expanse (1 GPU node, 4x V100 32GB)
+# Reference examples: examples/example_runner_yamls/{multiple_gpu,affinity,low_mem,output_settings}.yml
+
+# Distribute across the 4 GPUs of one Expanse GPU node
+pl_trainer_args:
+  devices: 4      # 4 GPUs as independent inference workers
+  num_nodes: 1
+
+# Ensemble of independent predictions via different seeds
+experiment_settings:
+  seeds:
+    - 42
+    - 1337
+    - 2024
+    - 2026
+  # 4 seeds x 5 diffusion samples = 20 predictions per worker-set; total across 4 GPUs ~ scalable
+
+# Model update: use predict preset + low-memory mode (V100 is the 32 GB floor)
+model_update:
+  presets:
+    - predict
+    - low_mem
+
+# Output structures as PDB and save full confidence scores for the ranking analysis
+output_writer_settings:
+  structure_format: pdb
+  write_full_confidence_scores: true
