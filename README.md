@@ -9,6 +9,15 @@ This is a companion repo to
 (AlphaFold3 via nf-core) — this one runs **OpenFold3** (open model, Apache-2.0)
 semi-directly, without Nextflow, using Slurm + a micromamba env.
 
+## Data availability
+
+- **Hugging Face dataset** (20 predicted structures + confidences + metrics):
+  [hf.co/datasets/zonca/openfold3-mcl1-expanse](https://huggingface.co/datasets/zonca/openfold3-mcl1-expanse)
+- **Zenodo archive** (predictions tarballs + metrics + script):
+  [doi:10.5281/zenodo.21926059](https://doi.org/10.5281/zenodo.21926059)
+- **Results/Analysis**: `analysis/RESULTS.md`, `analysis/mcl1_ensemble_metrics.csv`,
+  `analysis/analyze_ensemble.py`
+
 ## Why OpenFold3 / why one V100
 
 - OpenFold3 is a fully open, bitwise-oriented reproduction of AlphaFold3
