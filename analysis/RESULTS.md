@@ -1,44 +1,72 @@
-# OpenFold3 MCL1 ensemble — results and analysis
+# OpenFold3 MCL1 ensemble - results and analysis
 
-Run: 1x V100 32GB (gpu-shared), OpenFold3 0.4.5, official MCL1 protein–ligand
+Run: 1x V100 32GB (gpu-shared), OpenFold3 0.4.5, official MCL1 protein-ligand
 example, real MSAs (ColabFold server), 4 seeds x 5 diffusion samples = **20 predictions**.
 Total compute: 24 min 13 s on one V100.
 
+> **Correction (2026-12-03).** The first version of this analysis (and of the
+> blog post) reported corr = -0.58, protein Cα RMSD "mean 31 Å" and ligand RMSD
+> "median 17 Å, range 0-34 Å". Two problems in `analyze_ensemble.py` are fixed
+> here and everything was recomputed from the same predictions:
+>
+> 1. The structure-superposition routine applied the Kabsch rotation
+>    **transposed** (`R.T` instead of `R`) and compared centered reference
+>    coordinates against uncentered fitted coordinates, so both RMSD columns
+>    were computed in a wrong frame.
+> 2. The correlation included the reference prediction compared against
+>    itself, whose RMSD is 0 **by definition**, not by measurement. As the
+>    highest-ranked point with the lowest possible RMSD, it inflated the
+>    negative correlation.
+>
+> The predictions, the confidence metrics (plddt/ptm/iptm/ranking) and the
+> runtime numbers are untouched; only the two RMSD columns and the correlation
+> derived from them changed. Corrected headline:
+> **corr = -0.46 over the 19 measured predictions**.
+
 ## Key results
 
-- All 20 predictions completed (exit 0), avg_plddt ~75–77 with real MSAs
+- All 20 predictions completed (exit 0), avg_plddt ~75-77 with real MSAs
   (vs ~47 MSA-free smoke test).
 - `analyze_ensemble.py` superposes each complex onto the top-ranked prediction
-  (protein Cα) and measures ligand RMSD (HETATM chains F/G/H = ATP, Z = small
-  molecule inhibitor).
+  (protein Cα, Kabsch least-squares fit) and measures ligand RMSD (HETATM
+  chains F/G/H = ATP, Z = small molecule inhibitor). The reference itself is
+  kept in the table (RMSD 0) but excluded from the statistics and the
+  correlation.
 
-| metric (20 preds) | value |
+| metric | value |
 |---|---|
-| avg_plddt | 75.3–76.6 |
-| ptm | 0.29–0.35 |
-| iptm | 0.12–0.19 |
-| sample_ranking_score | 0.156–0.226 |
-| protein Cα RMSD to reference | mean 31 Å (large; the 4 identical MCL1 copies re-arrange/permute between samples) |
-| ligand RMSD to reference | median 17 Å, range 0–34 Å |
-| corr(sample_ranking_score, ligand RMSD) | **−0.58** |
+| avg_plddt (20 preds) | 75.3-76.6 |
+| ptm | 0.29-0.35 |
+| iptm | 0.12-0.19 |
+| sample_ranking_score | 0.156-0.226 |
+| protein Cα RMSD to reference (n=19) | median 25.2 Å, range 16.3-30.0 Å |
+| protein Cα RMSD, best of 24 chain assignments (n=19) | median 14.3 Å, range 2.4-24.2 Å |
+| ligand RMSD to reference (n=19) | median 16.5 Å, range 7.2-35.3 Å |
+| corr(sample_ranking_score, ligand RMSD) (n=19) | **-0.46** |
 
 ## Interpretation
 
-- **Confidence ranking correlates with ligand-pose consistency** (r ≈ −0.58):
-  higher-ranked predictions place the ligand more consistently. This supports
-  the Cybershuttle/OpenFold hypothesis that ranking can identify better
-  poses, though the effect is moderate.
-- The large protein RMSD is driven by the input model having **4 identical
-  MCL1 copies (chains A–D)** which are arranged/permuted differently across
-  samples — an artifact of the official example's redundant copies, not a
-  folding failure (per-chain pTM is high, e.g. chain A pTM ≈ 0.87 in the
-  top-ranked prediction).
+- **Confidence ranking correlates with ligand-pose consistency**
+  (r = -0.46 over the 19 measured predictions): higher-ranked predictions
+  place the ligand more consistently, a moderate effect. This supports the
+  Cybershuttle/OpenFold hypothesis that ranking can identify better poses.
+  The previously published -0.58 also counted the reference against itself
+  (RMSD 0 by definition), which overstated the effect.
+- The large protein RMSD is real, not a superposition artifact: the input
+  model has **4 identical MCL1 copies (chains A-D)** that are arranged and
+  permuted differently across samples. Under the best of the 24 chain
+  assignments the Cα RMSD drops to a median of 14.3 Å (as low as 2.4 Å for
+  `mcl1_seed_42_sample_2`): the copies are individually well folded
+  (per-chain pTM ≈ 0.87 in the top-ranked prediction) while their relative
+  arrangement is not reproducible across diffusion samples.
 - Insight for downstream: for a real MCL1/5FDR ligand-placement study, use a
   **single MCL1 chain + ligand** query to avoid copy permutation noise, then
   cluster ligand poses and cross-check with per-chain confidence.
 
 ## Files
 
-- `mcl1_ensemble_metrics.csv` — per-prediction confidence + RMSD table
-- `analyze_ensemble.py` — reproducible analysis script
-- full predictions: `outputs/mcl1/seed_{42,1337,2024,2026}/`
+- `mcl1_ensemble_metrics.csv` - per-prediction confidence + RMSD table
+  (includes `prot_rmsd_bestperm`, the best-chain-assignment diagnostic)
+- `analyze_ensemble.py` - reproducible analysis script
+- full predictions: `outputs/mcl1/seed_{42,1337,2024,2026}/` (also on the
+  Hugging Face dataset and the Zenodo archive)
