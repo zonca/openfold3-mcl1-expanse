@@ -14,7 +14,10 @@ semi-directly, without Nextflow, using Slurm + a micromamba env.
 - **Hugging Face dataset** (20 predicted structures + confidences + metrics):
   [hf.co/datasets/zonca/openfold3-mcl1-expanse](https://huggingface.co/datasets/zonca/openfold3-mcl1-expanse)
 - **Zenodo archive** (predictions tarballs + metrics + script):
-  [doi:10.5281/zenodo.21926059](https://doi.org/10.5281/zenodo.21926059)
+  [doi:10.5281/zenodo.21926058](https://doi.org/10.5281/zenodo.21926058)
+  (concept DOI, always the latest version; v1.1 has the corrected analysis,
+  v1.0 [doi:10.5281/zenodo.21926059](https://doi.org/10.5281/zenodo.21926059)
+  keeps the original files for provenance)
 - **Results/Analysis**: `analysis/RESULTS.md`, `analysis/mcl1_ensemble_metrics.csv`,
   `analysis/analyze_ensemble.py`
 
