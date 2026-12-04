@@ -34,7 +34,10 @@ PY
 echo "=== download model parameters (2.3 GB) ==="
 mkdir -p "$OPENFOLD_CACHE"
 echo "$OPENFOLD_CACHE" > "$OPENFOLD_CACHE/ckpt_root"
-curl -sL -o "$OPENFOLD_CACHE/of3-p2-155k.pt" \
+# --fail: a 4xx/5xx must abort the setup instead of saving the error page as
+# the checkpoint (curl without --fail exits 0 and the job would fail later
+# with a corrupt file). --retry: transient S3 errors are common on 2.3 GB.
+curl -sL --fail --retry 3 --retry-delay 5 -o "$OPENFOLD_CACHE/of3-p2-155k.pt" \
   https://openfold3-data.s3.amazonaws.com/openfold3-parameters/of3-p2-155k.pt
 ls -la "$OPENFOLD_CACHE/of3-p2-155k.pt"
 
