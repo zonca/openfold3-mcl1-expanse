@@ -3,7 +3,8 @@
 #  - creates a micromamba env with python 3.13
 #  - installs torch cu126 + openfold3 (native kernels only - NO cuEquivariance /
 #    deepspeed extras, which do not support V100 sm_70)
-#  - downloads the OpenFold3 p2-155k model parameters into OPENFOLD_CACHE
+#  - fetches the model parameters matching the installed openfold3 release
+#    into OPENFOLD_CACHE (via setup_openfold)
 #
 # Run this on a LOGIN NODE (long install) or adapt into a batch job.
 set -euo pipefail
@@ -31,14 +32,24 @@ import torch
 print("openfold3 OK; torch", torch.__version__, "cuda", torch.version.cuda)
 PY
 
-echo "=== download model parameters (2.3 GB) ==="
+echo "=== download model parameters (matching the installed release) ==="
 mkdir -p "$OPENFOLD_CACHE"
 echo "$OPENFOLD_CACHE" > "$OPENFOLD_CACHE/ckpt_root"
-# --fail: a 4xx/5xx must abort the setup instead of saving the error page as
-# the checkpoint (curl without --fail exits 0 and the job would fail later
-# with a corrupt file). --retry: transient S3 errors are common on 2.3 GB.
-curl -sL --fail --retry 3 --retry-delay 5 -o "$OPENFOLD_CACHE/of3-p2-155k.pt" \
-  https://openfold3-data.s3.amazonaws.com/openfold3-parameters/of3-p2-155k.pt
-ls -la "$OPENFOLD_CACHE/of3-p2-155k.pt"
+# setup_openfold fetches the parameter set matching the installed release
+# (OpenBind-0, of3-ob-2025-06-30-174k.pt, for openfold3 >= 0.5.0). It
+# downloads into its own default cache (~/.openfold3) and does not follow
+# OPENFOLD_CACHE, so the checkpoint is moved into the cache afterwards.
+# Do NOT hardcode an older checkpoint (e.g. of3-p2-155k.pt): each parameter
+# set is only loadable by a specific range of openfold3 releases
+# (of3-p2-155k.pt fails to load on 0.5.1 with a state-dict mismatch).
+micromamba run -p "$ENV" setup_openfold --non-interactive
+shopt -s nullglob
+ckpts=("$HOME"/.openfold3/*.pt)
+if [ ${#ckpts[@]} -eq 0 ]; then
+  echo "ERROR: setup_openfold left no checkpoint in ~/.openfold3" >&2
+  exit 1
+fi
+mv "${ckpts[@]}" "$OPENFOLD_CACHE/"
+ls -la "$OPENFOLD_CACHE"/*.pt
 
 echo "=== setup complete ==="

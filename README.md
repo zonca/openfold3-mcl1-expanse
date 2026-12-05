@@ -37,6 +37,8 @@ semi-directly, without Nextflow, using Slurm + a micromamba env.
 | File | Purpose |
 |------|---------|
 | `scripts/setup_openfold3_env.sh` | One-time env install (micromamba + torch cu126 + openfold3) and model-param download |
+| `scripts/run_mcl1_smoke_repro.slurm` | Smoke-test reproduction job (2026-12-05, openfold3 0.5.1 + OpenBind-0) |
+| `env_freeze_2026-12-05.txt` | pip freeze of the validated reproduction environment |
 | `scripts/run_mcl1_1gpu.slurm` | Slurm job: MCL1 ensemble on 1× V100 |
 | `config/mcl1_smoke.yml` | Minimal 1-seed smoke-test runner |
 | `config/mcl1_runner_1gpu.yml` | 4-seed ensemble runner (1 GPU) |
@@ -66,8 +68,9 @@ bash scripts/setup_openfold3_env.sh
 This:
 - creates a micromamba env (`python 3.13`),
 - installs `torch` CUDA 12.6 wheels (works on V100 sm_70) and `openfold3`,
-- downloads the `of3-p2-155k.pt` model parameters (2.3 GB) into
-  `$OPENFOLD_CACHE`.
+- fetches the model parameters **matching the installed openfold3 release**
+  (`setup_openfold --non-interactive`; OpenBind-0 `of3-ob-2025-06-30-174k.pt`
+  for openfold3 >= 0.5.0) into `$OPENFOLD_CACHE`.
 
 > **V100 compatibility**: install **plain `openfold3`** (native PyTorch kernels).
 > Do NOT install `openfold3[cuequivariance]` or `openfold3[deepspeed]` —
@@ -115,14 +118,47 @@ Use `config/mcl1_runner_4gpu.yml` (`pl_trainer_args: {devices: 4}`) in a job
 that requests `--gpus=4` and ~90 GB RAM; the 4 GPUs act as independent
 inference workers on the batch of query/seed combinations.
 
+## Reproduction with the current release (2026-12-05)
+
+After the Expanse scratch purge forced a from-scratch re-provisioning, the
+smoke test was re-run on the same hardware with the current release instead
+of the August versions:
+
+| | August 2026 (original) | 2026-12-05 (reproduction) |
+|---|---|---|
+| openfold3 | 0.4.5 | 0.5.1 |
+| parameters | of3-p2-155k.pt (preview2) | of3-ob-2025-06-30-174k.pt (OpenBind-0) |
+| runtime, 5 samples MSA-free | 195.9 s | 207.4 s (+5.9%) |
+| MSA-free avg_plddt | about 47 | 55.7 to 63.0 |
+| Slurm job | 53383743 (gpu-shared) | 56265204 (gpu-debug) |
+
+5 of 5 structures, 0 failed queries. The environment is frozen in
+`env_freeze_2026-12-05.txt` (openfold3 pins none of its dependencies, so the
+freeze is the reproducible artifact) and the job script is
+`scripts/run_mcl1_smoke_repro.slurm`. The original run's numbers in
+`analysis/RESULTS.md` refer to openfold3 0.4.5 with preview2 weights.
+
+Recorded in the Cybershuttle AI4Science Foundry as benchmark record
+`openfold3-expanse-v100-mcl1`, part of the pull request "Add OpenFold 3
+(protein-ligand) with a validated recipe, benchmark record and Expanse V100
+resource profile".
+
 ## Notes / gotchas (learned the hard way)
 
 - **No `module load cuda` on compute nodes**: the CUDA modules on Expanse are
   login-node-only and torch's cu126 wheels bundle their own CUDA runtime.
 - **Model-param download is interactive by default**: it asks
-  `(yes/no)` and aborts in batch. Download the checkpoint directly
-  (see `setup_openfold3_env.sh`):
-  `s3://openfold3-data/openfold3-parameters/of3-p2-155k.pt` (public, ~2.3 GB).
+  `(yes/no)` and aborts in batch. Use `setup_openfold --non-interactive`
+  (as `setup_openfold3_env.sh` does); it resolves the parameter set for the
+  installed release and downloads it to `~/.openfold3`, from where the setup
+  script moves it into `$OPENFOLD_CACHE`.
+- **Version/parameter pairing (verified 2026-12-05)**: each parameter set is
+  only loadable by a specific range of openfold3 releases, and openfold3
+  pins none of its dependencies. `of3-p2-155k.pt` (preview2, used by the
+  August 2026 run on 0.4.5) fails to load on 0.5.1 with a state-dict
+  mismatch; 0.4.5 itself crashes under `pytorch-lightning` 2.6.x. Pin the
+  environment (see `env_freeze_2026-12-05.txt`) and let `setup_openfold`
+  pick the parameters.
 - **`OPENFOLD_CACHE`**: create a `ckpt_root` file pointing to the cache dir so
   `run_openfold` finds the parameters without prompting.
 - **MSA-free gets a dummy MSA** (warns `Expected MSA file ... no MSA files
