@@ -63,10 +63,39 @@ Total compute: 24 min 13 s on one V100.
   **single MCL1 chain + ligand** query to avoid copy permutation noise, then
   cluster ligand poses and cross-check with per-chain confidence.
 
+## Crystal comparison vs 5FDR (protein only, added 2026-12-05)
+
+The official MCL1 example is the 5FDR protein: the query's residues 2-156
+match the crystal's resolved 171-325 exactly (155/155 by sequence
+alignment, found by the script). With `5FDR.pdb` present,
+`analyze_ensemble.py` measures every prediction against the experiment;
+there is no by-definition point here, so all 20 predictions count.
+
+| metric (20 predictions) | value |
+|---|---|
+| intra-chain lDDT-C-alpha vs crystal | median 0.939, range 0.917-0.955 |
+| protein C-alpha RMSD to crystal (best of 24 chain assignments) | median 19.7 A, range 12.2-22.7 |
+| corr(sample_ranking_score, lDDT-C-alpha) | -0.35 |
+| corr(sample_ranking_score, protein RMSD to crystal) | -0.15 |
+
+The individual MCL1 chains fold accurately (intra-chain lDDT-C-alpha about
+0.94, the same metric family as OpenFold's published CAMEO lDDT-C-alpha of
+0.9096), while the arrangement of the four identical copies differs from
+the crystal assembly and dominates the RMSD, exactly as it does internally
+(bestperm median 14.3 A). Confidence tracks fold accuracy moderately
+(r = -0.35) and the assembly RMSD only weakly.
+
+No ligand pose is compared to 5FDR, and none can be: the example's ligands
+are three ATPs and a 12-heavy-atom tropane acetate, while 5FDR's ligand 5X3
+is a 44-atom sulfonamide with S and Cl. The "5FDR context" of the official
+example is the protein, not the ligand set.
+
 ## Files
 
 - `mcl1_ensemble_metrics.csv` - per-prediction confidence + RMSD table
-  (includes `prot_rmsd_bestperm`, the best-chain-assignment diagnostic)
+  (includes `prot_rmsd_bestperm`, the best-chain-assignment diagnostic, and
+  the crystal columns `prot_rmsd_crystal` and `lddt_ca_crystal`)
 - `analyze_ensemble.py` - reproducible analysis script
+- `5FDR.pdb` - experimental reference (RCSB), enables the crystal comparison
 - full predictions: `outputs/mcl1/seed_{42,1337,2024,2026}/` (also on the
   Hugging Face dataset and the Zenodo archive)
