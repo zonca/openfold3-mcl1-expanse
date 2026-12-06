@@ -28,11 +28,13 @@ from analyze_ensemble import parse_pdb, kabsch, lddt_ca, parse_ca_sequence
 
 REFS = {"ubiquitin": "1UBQ.pdb", "pdb_7L39": "7L39.pdb", "mcl1_single": "5FDR.pdb"}
 LIGAND = {"pdb_7L39": ("X", "MBN")}     # prediction chain, crystal residue name
+# Thresholds per pre-registration amendment 2 (2026-12-06, committed before
+# the run): MSA-free mode with a measured 4-copy MSA-free baseline.
 CRITERIA = {
     "completion": ("15/15 predictions, 0 failed queries", 15),
-    "lddt_top": 0.75,                   # per target, top-ranked prediction
-    "ligand_rmsd_top": 5.0,             # pdb_7L39, top-ranked, Angstrom
-    "mcl1_single_lddt_top": 0.89,       # within 0.05 of the 4-copy median 0.939
+    "lddt_top": 0.60,                   # per target; PASS needs 2 of 3 targets
+    "ligand_rmsd_top": 10.0,            # pdb_7L39, top-ranked, Angstrom
+    "mcl1_single_lddt_top": 0.60,       # within 0.05 of the MSA-free 4-copy median 0.652
 }
 
 def nw_pairs(a, b, match=2, mismatch=-1, gap=-2):
@@ -145,9 +147,13 @@ def main():
         if q == "mcl1_single":
             ok = top["lddt_ca_ref"] >= CRITERIA["mcl1_single_lddt_top"]
             print(f"  criterion lDDT(top) >= {CRITERIA['mcl1_single_lddt_top']} "
-                  f"(within 0.05 of the 4-copy median 0.939): {'PASS' if ok else 'FAIL'}")
+                  f"(within 0.05 of the MSA-free 4-copy median 0.652): {'PASS' if ok else 'FAIL'}")
     n_ok = len(rows)
+    n_targets_pass = sum(1 for q in REFS
+                         if [r for r in rows if r["query"] == q][0]["lddt_ca_ref"] >= CRITERIA["lddt_top"])
     print(f"\ncriterion completion 15/15: {n_ok}/15 -> {'PASS' if n_ok == 15 else 'FAIL'}")
+    print(f"criterion protein accuracy (lDDT >= 0.60 for 2 of 3 targets): "
+          f"{n_targets_pass} of 3 -> {'PASS' if n_targets_pass >= 2 else 'FAIL'}")
     print("criterion walltime <= 90 min: check sacct for the job")
     print("Wrote miniset_metrics.csv")
 

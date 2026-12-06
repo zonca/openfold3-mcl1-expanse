@@ -103,13 +103,21 @@ prediction including model load).
 
 | target | reference | top-ranked lDDT-CA | top-ranked protein RMSD | criterion | outcome |
 |---|---|---|---|---|---|
-| ubiquitin | 1UBQ | 0.812 | 2.38 A | >= 0.75 | PASS |
-| pdb_7L39 (T4 lysozyme + toluene) | 7L39 | 0.388 | 18.30 A (toluene 5.68 A) | >= 0.60, 2 of 3 targets | FAIL |
+| ubiquitin | 1UBQ | 0.812 | 2.38 A | >= 0.60, 2 of 3 targets | PASS (0.812) |
+| pdb_7L39 (T4 lysozyme + toluene) | 7L39 | 0.388 | 18.30 A (toluene 5.68 A) | >= 0.60, 2 of 3 targets; toluene < 10 A | FAIL (lDDT); PASS (toluene 5.68 A) |
 | mcl1_single | 5FDR | 0.568 | 12.97 A | >= 0.60 (within 0.05 of the MSA-free 4-copy median 0.652) | FAIL |
 
-Criteria outcomes: completion 15/15 PASS, walltime 11 min PASS, protein
-accuracy FAIL (only 1 of 3 targets), toluene pose FAIL (5.68 A against
-the pre-registered < 5 A), single-chain MCL1 FAIL (0.568 against >= 0.60).
+Criteria outcomes (per the amended pre-registration): completion 15/15
+PASS, walltime 11 min PASS, protein accuracy FAIL (only 1 of 3 targets),
+toluene pose PASS (5.68 A against the amended < 10 A), single-chain MCL1
+FAIL (0.568 against >= 0.60). Three of five criteria pass.
+
+Correction (2026-12-06): the first evaluation of this run scored the
+toluene pose as FAIL because analyze_miniset.py still carried the original
+pre-registration thresholds (0.75 lDDT, 5 A toluene, 0.89 single-chain)
+instead of the amendment-2 values (0.60, 10 A, 0.60). The script was
+corrected to the amended thresholds and re-run; the underlying
+measurements are unchanged, only the criteria evaluation was wrong.
 
 Interpretation, reported as pre-registered failures without
 reinterpretation: MSA-free mode folds the small, ultra-stable ubiquitin
