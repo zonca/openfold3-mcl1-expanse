@@ -75,8 +75,8 @@ there is no by-definition point here, so all 20 predictions count.
 |---|---|
 | intra-chain lDDT-C-alpha vs crystal | median 0.939, range 0.917-0.955 |
 | protein C-alpha RMSD to crystal (best of 24 chain assignments) | median 19.7 A, range 12.2-22.7 |
-| corr(sample_ranking_score, lDDT-C-alpha) | -0.35 |
-| corr(sample_ranking_score, protein RMSD to crystal) | -0.15 |
+| corr(sample_ranking_score, lDDT-C-alpha), Pearson | -0.35 |
+| corr(sample_ranking_score, protein RMSD to crystal), Pearson | -0.15 |
 
 The individual MCL1 chains fold accurately (intra-chain lDDT-C-alpha about
 0.94, the same metric family as the published OpenFold CAMEO evaluation;

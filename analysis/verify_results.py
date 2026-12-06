@@ -99,6 +99,25 @@ best_b = min(float(np.sqrt(((pl_t - x[list(perm)]) ** 2).sum(1).mean()))
 check("Hungarian == brute-force ligand RMSD", abs(best_h - best_b) < 1e-9, f"{best_h:.4f} vs {best_b:.4f}")
 check("ligand RMSD consistent with reported 5.68 A", abs(best_h - 5.68) < 0.1, f"{best_h:.3f}")
 
+# --- Test 5: lDDT cross-implementation check (scipy cdist path vs the analysis implementation) ---
+from scipy.spatial.distance import cdist
+def lddt_ca_cdist(P, Q, cutoff=15.0):
+    dP = cdist(P, P); dQ = cdist(Q, Q)
+    iu = np.triu_indices(len(P), k=1)
+    sel = dP[iu] < cutoff
+    diff = np.abs(dQ[iu][sel] - dP[iu][sel])
+    return float(np.mean([(diff < t).mean() for t in (0.5, 1.0, 2.0, 4.0)]))
+pred_ub = load_structure(os.path.join(ROOT, "outputs_miniset/ubiquitin/seed_42",
+                                     "ubiquitin_seed_42_sample_2_model.pdb"))
+ref_ub = load_structure(os.path.join(ROOT, "1UBQ.pdb"))
+Pu = np.array([r.coord for r in ref_ub if r.atom_name == "CA"])
+Qu = np.array([r.coord for r in pred_ub if r.atom_name == "CA"])
+ld_mine = lddt_ca(Pu, Qu)
+ld_cdist = lddt_ca_cdist(Pu, Qu)
+check("lDDT cross-implementation (scipy cdist) matches", abs(ld_mine - ld_cdist) < 1e-12,
+      f"mine {ld_mine:.6f} vs cdist {ld_cdist:.6f}")
+check("lDDT matches reported ubiquitin 0.812", abs(ld_mine - 0.812) < 0.001, f"{ld_mine:.4f}")
+
 # --- Test 5: raw confidences vs the metrics CSV ---
 import csv
 rows = {r["id"]: r for r in csv.DictReader(open(os.path.join(ROOT, "miniset_metrics.csv")))}
@@ -114,7 +133,7 @@ for qid, path in [
           abs(a["sample_ranking_score"] - float(r["sample_ranking_score"])) < 1e-9 and
           abs(a["ptm"] - float(r["ptm"])) < 1e-9)
 
-# --- Test 6: matched-CA counts in the CSV are the expected sizes ---
+# --- Test 7: matched-CA counts in the CSV are the expected sizes ---
 mc = {r["query"]: int(r["n_matched_ca"]) for r in rows.values()}
 check("matched CA: ubiquitin 76, mcl1_single 155", mc["ubiquitin"] == 76 and mc["mcl1_single"] == 155, str(mc))
 
