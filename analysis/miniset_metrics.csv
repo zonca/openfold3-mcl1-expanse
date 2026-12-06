@@ -1,0 +1,16 @@
+id,query,sample_ranking_score,avg_plddt,ptm,iptm,n_matched_ca,prot_rmsd_ref,lddt_ca_ref,lig_rmsd_ref
+mcl1_single_seed_42_sample_2,mcl1_single,0.561781,62.023376,0.604939,0.550991,155,12.972,0.5676,nan
+mcl1_single_seed_42_sample_1,mcl1_single,0.544392,62.142876,0.597884,0.531019,155,4.68,0.7015,nan
+mcl1_single_seed_42_sample_3,mcl1_single,0.543321,63.286907,0.610638,0.526492,155,3.032,0.7357,nan
+mcl1_single_seed_42_sample_5,mcl1_single,0.494196,58.158661,0.543551,0.481858,155,5.179,0.6993,nan
+mcl1_single_seed_42_sample_4,mcl1_single,0.474087,61.479027,0.562791,0.451912,155,5.284,0.7178,nan
+pdb_7L39_seed_42_sample_2,pdb_7L39,0.460164,44.46463,0.336169,0.491163,162,18.301,0.3875,5.685
+pdb_7L39_seed_42_sample_1,pdb_7L39,0.459166,49.315876,0.397118,0.474678,162,17.232,0.3359,14.068
+pdb_7L39_seed_42_sample_3,pdb_7L39,0.421435,45.615555,0.341505,0.441418,162,18.08,0.3514,6.985
+pdb_7L39_seed_42_sample_5,pdb_7L39,0.349171,46.003544,0.308736,0.359279,162,16.037,0.3685,8.478
+pdb_7L39_seed_42_sample_4,pdb_7L39,0.334582,46.640903,0.333617,0.334824,162,18.0,0.3364,13.127
+ubiquitin_seed_42_sample_2,ubiquitin,0.167818,84.904991,0.839092,0.0,76,2.379,0.8123,nan
+ubiquitin_seed_42_sample_3,ubiquitin,0.167265,84.817047,0.836323,0.0,76,2.372,0.8116,nan
+ubiquitin_seed_42_sample_1,ubiquitin,0.167203,84.627007,0.836014,0.0,76,2.396,0.8121,nan
+ubiquitin_seed_42_sample_5,ubiquitin,0.166819,84.443443,0.834094,0.0,76,2.427,0.8137,nan
+ubiquitin_seed_42_sample_4,ubiquitin,0.165522,83.58448,0.827608,0.0,76,2.411,0.819,nan

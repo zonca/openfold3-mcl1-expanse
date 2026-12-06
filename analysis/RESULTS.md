@@ -90,6 +90,38 @@ are three ATPs and a 12-heavy-atom tropane acetate, while 5FDR's ligand 5X3
 is a 44-atom sulfonamide with S and Cl. The "5FDR context" of the official
 example is the protein, not the ligand set.
 
+## Mini-benchmark (2026-12-06, pre-registered, MSA-free)
+
+Three queries from the open openfold-3 example inputs plus a single-chain
+MCL1 variant, run under a pre-registration with two dated amendments
+committed before the run (walltime shortened; then MSA-free with adjusted
+criteria, after the ColabFold MSA server proved unreachable from SDSC
+Expanse on 2026-12-06, verified from login and compute nodes by probe job
+56278933). Job 56279088, gpu-debug, 11 min walltime for 15 predictions
+(3 queries x 5 diffusion samples, seed 42, OpenBind-0, about 44 s per
+prediction including model load).
+
+| target | reference | top-ranked lDDT-CA | top-ranked protein RMSD | criterion | outcome |
+|---|---|---|---|---|---|
+| ubiquitin | 1UBQ | 0.812 | 2.38 A | >= 0.75 | PASS |
+| pdb_7L39 (T4 lysozyme + toluene) | 7L39 | 0.388 | 18.30 A (toluene 5.68 A) | >= 0.60, 2 of 3 targets | FAIL |
+| mcl1_single | 5FDR | 0.568 | 12.97 A | >= 0.60 (within 0.05 of the MSA-free 4-copy median 0.652) | FAIL |
+
+Criteria outcomes: completion 15/15 PASS, walltime 11 min PASS, protein
+accuracy FAIL (only 1 of 3 targets), toluene pose FAIL (5.68 A against
+the pre-registered < 5 A), single-chain MCL1 FAIL (0.568 against >= 0.60).
+
+Interpretation, reported as pre-registered failures without
+reinterpretation: MSA-free mode folds the small, ultra-stable ubiquitin
+well (lDDT 0.81, 2.4 A, remarkably uniform across the five samples) but
+not lysozyme or single-chain MCL1. The August real-MSA ensemble reaches
+per-chain lDDT 0.939 on the same MCL1 protein, so the gap is the MSA
+source, not the model. MSA-free mode suits runtime and smoke validation,
+not accuracy-critical predictions. Also note that in the single-chain
+MCL1 set the top-ranked sample was not the best fold (rank-first lDDT
+0.568 versus 0.736 for the best sample), so the confidence ranking is not
+a reliable fold selector in this regime at n=5.
+
 ## Files
 
 - `mcl1_ensemble_metrics.csv` - per-prediction confidence + RMSD table
