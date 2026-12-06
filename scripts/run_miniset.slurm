@@ -10,7 +10,7 @@
 #SBATCH --cpus-per-task=10
 #SBATCH --gpus=1
 #SBATCH --mem=64G
-#SBATCH --time=04:00:00
+#SBATCH --time=01:30:00
 
 # Mini-benchmark: ubiquitin (1UBQ), T4 lysozyme + toluene (7L39), single-chain
 # MCL1 (5FDR protein). Success criteria pre-registered in
