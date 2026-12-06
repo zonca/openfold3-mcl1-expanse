@@ -1,0 +1,19 @@
+# Mini-benchmark runner (3 queries x 5 diffusion samples, seed 42)
+# Targets and success criteria are pre-registered in
+# analysis/miniset_preregistration.md BEFORE the run.
+pl_trainer_args:
+  devices: 1
+  num_nodes: 1
+
+experiment_settings:
+  seeds:
+    - 42
+
+model_update:
+  presets:
+    - predict
+    - low_mem
+
+output_writer_settings:
+  structure_format: pdb
+  write_full_confidence_scores: true
