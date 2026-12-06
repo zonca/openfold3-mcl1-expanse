@@ -9,3 +9,5 @@ checkpoints/
 # Secrets / local config
 *.local
 .env
+outputs_smoke_repro/
+outputs_miniset/

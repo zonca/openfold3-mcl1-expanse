@@ -32,6 +32,31 @@ the gpu-shared queue; the estimated work is 20-45 min and criterion 5
 already bounds a successful run at 90 min, so the shorter request enforces
 the pre-registration rather than changing it. No criterion is altered.
 
+Amendment 2 (2026-12-06, substantive, before any run started): the run is
+MSA-FREE, and criteria 2, 3 and 4 are adjusted accordingly. The ColabFold
+MSA server (api.colabfold.com) is unreachable from SDSC Expanse today,
+verified from both the login node and a compute node by probe job
+56278933 (both endpoints time out); the August ensemble's real-MSA numbers
+are unaffected. Baseline for the adjusted criteria, measured on the
+2026-12-05 MSA-free smoke (4-copy MCL1, OpenBind-0, 5 samples): per-chain
+intra-chain lDDT-C-alpha vs 5FDR median 0.652, range 0.634-0.706.
+
+Adjusted criteria:
+2. Protein accuracy (MSA-free): the top-ranked prediction reaches
+   intra-chain lDDT-C-alpha >= 0.60 for at least 2 of the 3 targets.
+3. Ligand accuracy (MSA-free, pdb_7L39): the top-ranked prediction places
+   toluene within 10 A RMSD (ring-symmetry-corrected, best of altlocs A
+   and C) of the crystal pose; loosened from 5 A because MSA-free ligand
+   placement is markedly less reliable, and under 10 A indicates the
+   pocket region rather than a random surface site.
+4. Single-chain MCL1 (now apples-to-apples): the top-ranked single-chain
+   MSA-free lDDT-C-alpha is within 0.05 of the MSA-free 4-copy median
+   (0.652), i.e. >= 0.60, isolating the copy-permutation effect in the
+   same mode and weights.
+
+Run configuration (amended): MSA-free (--use-msa-server=false), gpu-debug
+partition, 25 min request. Criteria 1 and 5 are unchanged.
+
 ## Success criteria
 
 1. **Completion**: 15 of 15 predictions (3 queries x 5 samples) complete,
