@@ -200,11 +200,32 @@ the results were independently verified with biotite and scipy
 ## License
 
 Scripts/configs: MIT. OpenFold3 model is Apache-2.0 (weights included in the
-open checkpoints); cite OpenFold3 and AlphaFold3 if you use it in research.
+open checkpoints); cite OpenFold3 and AlphaFold3 if you use it in
+research, see the References section below for the exact citations.
 
 ## References
 
-- <https://github.com/aqlaboratory/openfold-3>
-- <https://openfold-3.readthedocs.io/en/latest/Installation.html>
-- <https://openfold-3.readthedocs.io/en/latest/inference.html>
-- <https://huggingface.co/OpenFold/OpenFold3/tree/main/examples/common_examples/mcl1>
+If you use this work in research, cite OpenFold3 as software (the citation
+requested upstream) and also cite AlphaFold 3, as the upstream project
+requests:
+
+- The OpenFold3 Team. OpenFold3-preview. Zenodo.
+  `doi 10.5281/zenodo.19001000` (software citation;
+  https://github.com/aqlaboratory/openfold-3)
+- Abramson et al. Accurate structure prediction of biomolecular
+  interactions with AlphaFold 3. Nature 630, 493-500 (2024).
+  `doi 10.1038/s41586-024-07487-w`
+- OpenFold3-preview2 technical description:
+  https://portal.openfold.omsf.io/reports/of3p2_technical_report.pdf
+- OpenBind-0 (the default parameters since openfold3 0.5.0), announcement:
+  https://openbind.uk/news/blog-openbind-0-advancing-open-molecular-structure-prediction/
+- Ahdritz et al. OpenFold: retraining AlphaFold2 yields new insights into
+  its learning mechanisms and capacity for generalization. Nature Methods
+  21, 1514-1524 (2024). `doi 10.1038/s41592-024-02272-z` (the published
+  CAMEO lDDT-C-alpha evaluation used as the metric-family comparison)
+- Documentation: https://openfold-3.readthedocs.io/en/latest/
+  (installation, inference, parameters reference)
+- Official examples: the open example inputs at
+  https://github.com/aqlaboratory/openfold-3/tree/main/examples/example_inference_inputs
+  (the HuggingFace model repository carrying the same examples requires
+  access approval)

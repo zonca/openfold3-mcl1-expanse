@@ -79,11 +79,12 @@ there is no by-definition point here, so all 20 predictions count.
 | corr(sample_ranking_score, protein RMSD to crystal) | -0.15 |
 
 The individual MCL1 chains fold accurately (intra-chain lDDT-C-alpha about
-0.94, the same metric family as OpenFold's published CAMEO lDDT-C-alpha of
-0.9096), while the arrangement of the four identical copies differs from
-the crystal assembly and dominates the RMSD, exactly as it does internally
-(bestperm median 14.3 A). Confidence tracks fold accuracy moderately
-(r = -0.35) and the assembly RMSD only weakly.
+0.94, the same metric family as the published OpenFold CAMEO evaluation;
+Ahdritz et al., Nature Methods 21, 1514-1524, 2024,
+doi 10.1038/s41592-024-02272-z), while the arrangement of the four identical
+copies differs from the crystal assembly and dominates the RMSD, exactly as
+it does internally (bestperm median 14.3 A). Confidence tracks fold accuracy
+moderately (r = -0.35) and the assembly RMSD only weakly.
 
 No ligand pose is compared to 5FDR, and none can be: the example's ligands
 are three ATPs and a 12-heavy-atom tropane acetate, while 5FDR's ligand 5X3
