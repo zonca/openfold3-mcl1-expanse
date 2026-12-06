@@ -1,0 +1,28 @@
+Traceback (most recent call last):
+  File "/expanse/lustre/scratch/zonca/temp_project/openfold3_mcl1/env/bin/run_openfold", line 6, in <module>
+    sys.exit(cli())
+             ~~~^^
+  File "/expanse/lustre/scratch/zonca/temp_project/openfold3_mcl1/env/lib/python3.13/site-packages/click/core.py", line 1653, in __call__
+    return self.main(*args, **kwargs)
+           ~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/expanse/lustre/scratch/zonca/temp_project/openfold3_mcl1/env/lib/python3.13/site-packages/click/core.py", line 1560, in main
+    rv = self.invoke(ctx)
+  File "/expanse/lustre/scratch/zonca/temp_project/openfold3_mcl1/env/lib/python3.13/site-packages/click/core.py", line 2054, in invoke
+    return _process_result(sub_ctx.command.invoke(sub_ctx))
+                           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/expanse/lustre/scratch/zonca/temp_project/openfold3_mcl1/env/lib/python3.13/site-packages/click/core.py", line 1414, in invoke
+    return ctx.invoke(self.callback, **ctx.params)
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/expanse/lustre/scratch/zonca/temp_project/openfold3_mcl1/env/lib/python3.13/site-packages/click/core.py", line 911, in invoke
+    return callback(*args, **kwargs)
+  File "/expanse/lustre/scratch/zonca/temp_project/openfold3_mcl1/env/lib/python3.13/site-packages/openfold3/run_openfold.py", line 243, in predict
+    expt_config = InferenceExperimentConfig(
+        inference_ckpt_path=inference_ckpt_path,
+    ...<2 lines>...
+        **runner_args,
+    )
+  File "/expanse/lustre/scratch/zonca/temp_project/openfold3_mcl1/env/lib/python3.13/site-packages/pydantic/main.py", line 280, in __init__
+    validated_self = self.__pydantic_validator__.validate_python(data, self_instance=self)
+pydantic_core._pydantic_core.ValidationError: 1 validation error for InferenceExperimentConfig
+  Value error, Default checkpoint openbind-2025-06-30-174k not found in /expanse/lustre/scratch/zonca/temp_project/openfold3_mcl1/checkpoints, cowardly refusing to perform inference.Please run `setup_openfold` to download the current default parameters or specify a valid checkpoint path with `--inference-ckpt-path` [type=value_error, input_value={'inference_ckpt_path': N...fold3_mcl1/checkpoints'}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.14/v/value_error

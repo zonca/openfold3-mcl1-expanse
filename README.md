@@ -38,7 +38,13 @@ semi-directly, without Nextflow, using Slurm + a micromamba env.
 |------|---------|
 | `scripts/setup_openfold3_env.sh` | One-time env install (micromamba + torch cu126 + openfold3) and model-param download |
 | `scripts/run_mcl1_smoke_repro.slurm` | Smoke-test reproduction job (2026-12-05, openfold3 0.5.1 + OpenBind-0) |
+| `scripts/run_miniset.slurm` | Pre-registered mini-benchmark job (2026-12-06, MSA-free per amendment 2) |
 | `env_freeze_2026-12-05.txt` | pip freeze of the validated reproduction environment |
+| `analysis/analyze_miniset.py` | Mini-benchmark analysis: evaluates the pre-registered criteria |
+| `analysis/miniset_preregistration.md` | The pre-registration with both dated amendments |
+| `analysis/miniset_metrics.csv` | Per-prediction mini-benchmark table (3 targets x 5 samples) |
+| `analysis/verify_results.py` | Independent verification: biotite superposition, Hungarian ligand RMSD, Kabsch rotation recovery |
+| `analysis/joblogs/` | Slurm logs of the successful runs and the four instructive failed attempts |
 | `scripts/run_mcl1_1gpu.slurm` | Slurm job: MCL1 ensemble on 1× V100 |
 | `config/mcl1_smoke.yml` | Minimal 1-seed smoke-test runner |
 | `config/mcl1_runner_1gpu.yml` | 4-seed ensemble runner (1 GPU) |
@@ -142,6 +148,20 @@ Recorded in the Cybershuttle AI4Science Foundry as benchmark record
 `openfold3-expanse-v100-mcl1`, part of the pull request "Add OpenFold 3
 (protein-ligand) with a validated recipe, benchmark record and Expanse V100
 resource profile".
+
+## Mini-benchmark (2026-12-06)
+
+A second, pre-registered run on three further targets (ubiquitin vs 1UBQ,
+T4 lysozyme + toluene vs 7L39, single-chain MCL1 vs 5FDR), 15 predictions
+in 11 min on one V100, MSA-free after the ColabFold server proved
+unreachable from Expanse (both pre-registration amendments committed
+before the run). Outcome, reported as declared: 3 of 5 criteria pass;
+MSA-free mode folds ubiquitin well (lDDT 0.81) but fails its accuracy
+criteria on lysozyme and MCL1, while the same MCL1 protein reaches
+per-chain lDDT 0.939 with real MSAs. Full details, the criteria
+scorecard and the honest failure analysis are in `analysis/RESULTS.md`;
+the results were independently verified with biotite and scipy
+(`analysis/verify_results.py`, all checks pass).
 
 ## Notes / gotchas (learned the hard way)
 

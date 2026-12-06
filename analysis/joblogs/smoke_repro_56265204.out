@@ -1,0 +1,26 @@
+=== node/GPU check ===
+exp-7-59
+torch 2.14.1+cu126 cuda 12.6 available True
+devices 1 sm (7, 0)
+=== SMOKE REPRO: MCL1 1 seed, MSA-free, same 155k checkpoint ===
+Warning: No template data provided for chain ['A', 'B', 'C', 'D'] of query mcl1, skipping...
+No chains with templates to preprocess.
+Predicting: |          | 0/? [00:00<?, ?s/it]Predicting: |          | 0/? [00:00<?, ?s/it]Predicting DataLoader 0:   0%|          | 0/1 [00:00<?, ?s/it]Predicting DataLoader 0: 100%|██████████| 1/1 [03:25<00:00, 205.24s/it]Predicting DataLoader 0: 100%|██████████| 1/1 [03:27<00:00, 207.42s/it]
+
+==================================================
+    PREDICTION SUMMARY (COMPLETE)    
+==================================================
+Total Queries Processed: 1
+  - Successful Queries:  1
+  - Failed Queries:      0
+==================================================
+
+Removing empty log directory...
+=== SMOKE DONE ===
+total 340
+-rw-r--r-- 1 zonca sds166    273 Dec  5 13:39 summary.txt
+drwxr-xr-x 3 zonca sds166 173056 Dec  5 13:39 mcl1
+-rw-r--r-- 1 zonca sds166   3376 Dec  5 13:35 inference_query_set.json
+drwxr-xr-x 3 zonca sds166 173056 Dec  5 13:35 msas
+-rw-r--r-- 1 zonca sds166  60382 Dec  5 13:35 model_config.json
+-rw-r--r-- 1 zonca sds166   7053 Dec  5 13:35 experiment_config.json

@@ -137,5 +137,15 @@ a reliable fold selector in this regime at n=5.
   the crystal columns `prot_rmsd_crystal` and `lddt_ca_crystal`)
 - `analyze_ensemble.py` - reproducible analysis script
 - `5FDR.pdb` - experimental reference (RCSB), enables the crystal comparison
+- `miniset_preregistration.md` - the mini-benchmark pre-registration with
+  both dated amendments
+- `analyze_miniset.py` + `miniset_metrics.csv` - the mini-benchmark
+  evaluation and its per-prediction table (1UBQ.pdb and 7L39.pdb are the
+  additional references)
+- `verify_results.py` - independent verification of the results (biotite
+  superposition, Hungarian ligand RMSD, Kabsch rotation recovery); all
+  checks pass
+- `joblogs/` - Slurm logs of the successful runs and the four instructive
+  failed attempts
 - full predictions: `outputs/mcl1/seed_{42,1337,2024,2026}/` (also on the
   Hugging Face dataset and the Zenodo archive)

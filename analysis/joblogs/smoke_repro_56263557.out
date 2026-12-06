@@ -1,0 +1,5 @@
+=== node/GPU check ===
+exp-7-59
+torch 2.14.1+cu126 cuda 12.6 available True
+devices 1 sm (7, 0)
+=== SMOKE REPRO: MCL1 1 seed, MSA-free, same 155k checkpoint ===

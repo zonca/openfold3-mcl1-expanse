@@ -1,0 +1,8 @@
+=== node/GPU check ===
+exp-7-59
+torch 2.14.1+cu126 cuda 12.6 available True
+devices 1 sm (7, 0)
+=== SMOKE REPRO: MCL1 1 seed, MSA-free ===
+Warning: No template data provided for chain ['A', 'B', 'C', 'D'] of query mcl1, skipping...
+No chains with templates to preprocess.
+Predicting: |          | 0/? [00:00<?, ?it/s]Predicting: |          | 0/? [00:18<?, ?it/s]

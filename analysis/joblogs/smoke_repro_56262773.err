@@ -1,0 +1,113 @@
+WARNING:openfold3.entry_points.experiment_runner:No version_tensor is found for this checkpoint.Assuming the user knows checkpoints are parameters are compatible, continuing...
+GPU available: True (cuda), used: True
+TPU available: False, using: 0 TPU cores
+💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.
+💡 Tip: For seamless cloud uploads and versioning, try installing [litmodels](https://pypi.org/project/litmodels/) to enable LitModelCheckpoint, which syncs automatically with the Lightning model registry.
+/expanse/lustre/scratch/zonca/temp_project/openfold3_mcl1/env/lib/python3.13/site-packages/openfold3/core/data/framework/data_module.py:677: UserWarning: Expected MSA file for chain A,B,C,D of type PROTEIN in query mcl1, but no MSA files found. A dummy MSA with only the query sequence will be used for this chain.
+  self.inference_config.query_set = augment_main_msa_with_query_sequence(
+LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [0]
+SLURM auto-requeueing enabled. Setting signal handlers.
+/expanse/lustre/scratch/zonca/temp_project/openfold3_mcl1/env/lib/python3.13/site-packages/pytorch_lightning/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+Traceback (most recent call last):
+  File "/expanse/lustre/scratch/zonca/temp_project/openfold3_mcl1/env/bin/run_openfold", line 6, in <module>
+    sys.exit(cli())
+             ~~~^^
+  File "/expanse/lustre/scratch/zonca/temp_project/openfold3_mcl1/env/lib/python3.13/site-packages/click/core.py", line 1653, in __call__
+    return self.main(*args, **kwargs)
+           ~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/expanse/lustre/scratch/zonca/temp_project/openfold3_mcl1/env/lib/python3.13/site-packages/click/core.py", line 1560, in main
+    rv = self.invoke(ctx)
+  File "/expanse/lustre/scratch/zonca/temp_project/openfold3_mcl1/env/lib/python3.13/site-packages/click/core.py", line 2054, in invoke
+    return _process_result(sub_ctx.command.invoke(sub_ctx))
+                           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/expanse/lustre/scratch/zonca/temp_project/openfold3_mcl1/env/lib/python3.13/site-packages/click/core.py", line 1414, in invoke
+    return ctx.invoke(self.callback, **ctx.params)
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/expanse/lustre/scratch/zonca/temp_project/openfold3_mcl1/env/lib/python3.13/site-packages/click/core.py", line 911, in invoke
+    return callback(*args, **kwargs)
+  File "/expanse/lustre/scratch/zonca/temp_project/openfold3_mcl1/env/lib/python3.13/site-packages/openfold3/run_openfold.py", line 202, in predict
+    expt_runner.run(query_set)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/expanse/lustre/scratch/zonca/temp_project/openfold3_mcl1/env/lib/python3.13/site-packages/openfold3/entry_points/experiment_runner.py", line 741, in run
+    self.trainer.predict(
+    ~~~~~~~~~~~~~~~~~~~~^
+        model=self.lightning_module,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        datamodule=self.lightning_data_module,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        return_predictions=False,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/expanse/lustre/scratch/zonca/temp_project/openfold3_mcl1/env/lib/python3.13/site-packages/pytorch_lightning/trainer/trainer.py", line 941, in predict
+    return call._call_and_handle_interrupt(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        self,
+        ^^^^^
+    ...<6 lines>...
+        weights_only,
+        ^^^^^^^^^^^^^
+    )
+    ^
+  File "/expanse/lustre/scratch/zonca/temp_project/openfold3_mcl1/env/lib/python3.13/site-packages/pytorch_lightning/trainer/call.py", line 49, in _call_and_handle_interrupt
+    return trainer_fn(*args, **kwargs)
+  File "/expanse/lustre/scratch/zonca/temp_project/openfold3_mcl1/env/lib/python3.13/site-packages/pytorch_lightning/trainer/trainer.py", line 990, in _predict_impl
+    results = self._run(model, ckpt_path=ckpt_path, weights_only=weights_only)
+  File "/expanse/lustre/scratch/zonca/temp_project/openfold3_mcl1/env/lib/python3.13/site-packages/pytorch_lightning/trainer/trainer.py", line 1079, in _run
+    results = self._run_stage()
+  File "/expanse/lustre/scratch/zonca/temp_project/openfold3_mcl1/env/lib/python3.13/site-packages/pytorch_lightning/trainer/trainer.py", line 1118, in _run_stage
+    return self.predict_loop.run()
+           ~~~~~~~~~~~~~~~~~~~~~^^
+  File "/expanse/lustre/scratch/zonca/temp_project/openfold3_mcl1/env/lib/python3.13/site-packages/pytorch_lightning/loops/utilities.py", line 179, in _decorator
+    return loop_run(self, *args, **kwargs)
+  File "/expanse/lustre/scratch/zonca/temp_project/openfold3_mcl1/env/lib/python3.13/site-packages/pytorch_lightning/loops/prediction_loop.py", line 125, in run
+    self._predict_step(batch, batch_idx, dataloader_idx, dataloader_iter)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/expanse/lustre/scratch/zonca/temp_project/openfold3_mcl1/env/lib/python3.13/site-packages/pytorch_lightning/loops/prediction_loop.py", line 232, in _predict_step
+    batch = call._call_strategy_hook(trainer, "batch_to_device", batch, dataloader_idx=dataloader_idx)
+  File "/expanse/lustre/scratch/zonca/temp_project/openfold3_mcl1/env/lib/python3.13/site-packages/pytorch_lightning/trainer/call.py", line 329, in _call_strategy_hook
+    output = fn(*args, **kwargs)
+  File "/expanse/lustre/scratch/zonca/temp_project/openfold3_mcl1/env/lib/python3.13/site-packages/pytorch_lightning/strategies/strategy.py", line 278, in batch_to_device
+    return model._apply_batch_transfer_handler(batch, device=device, dataloader_idx=dataloader_idx)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/expanse/lustre/scratch/zonca/temp_project/openfold3_mcl1/env/lib/python3.13/site-packages/pytorch_lightning/core/module.py", line 362, in _apply_batch_transfer_handler
+    batch = self._call_batch_hook("transfer_batch_to_device", batch, device, dataloader_idx)
+  File "/expanse/lustre/scratch/zonca/temp_project/openfold3_mcl1/env/lib/python3.13/site-packages/pytorch_lightning/core/module.py", line 351, in _call_batch_hook
+    return trainer_method(trainer, hook_name, *args)
+  File "/expanse/lustre/scratch/zonca/temp_project/openfold3_mcl1/env/lib/python3.13/site-packages/pytorch_lightning/trainer/call.py", line 177, in _call_lightning_module_hook
+    output = fn(*args, **kwargs)
+  File "/expanse/lustre/scratch/zonca/temp_project/openfold3_mcl1/env/lib/python3.13/site-packages/pytorch_lightning/core/hooks.py", line 612, in transfer_batch_to_device
+    return move_data_to_device(batch, device)
+  File "/expanse/lustre/scratch/zonca/temp_project/openfold3_mcl1/env/lib/python3.13/site-packages/lightning_fabric/utilities/apply_func.py", line 110, in move_data_to_device
+    return apply_to_collection(batch, dtype=_TransferableDataType, function=batch_to)
+  File "/expanse/lustre/scratch/zonca/temp_project/openfold3_mcl1/env/lib/python3.13/site-packages/lightning_utilities/core/apply_func.py", line 78, in apply_to_collection
+    return _apply_to_collection_slow(
+        data,
+    ...<6 lines>...
+        **kwargs,
+    )
+  File "/expanse/lustre/scratch/zonca/temp_project/openfold3_mcl1/env/lib/python3.13/site-packages/lightning_utilities/core/apply_func.py", line 154, in _apply_to_collection_slow
+    v = _apply_to_collection_slow(
+        v,
+    ...<6 lines>...
+        **kwargs,
+    )
+  File "/expanse/lustre/scratch/zonca/temp_project/openfold3_mcl1/env/lib/python3.13/site-packages/lightning_utilities/core/apply_func.py", line 175, in _apply_to_collection_slow
+    v = _apply_to_collection_slow(
+        d,
+    ...<6 lines>...
+        **kwargs,
+    )
+  File "/expanse/lustre/scratch/zonca/temp_project/openfold3_mcl1/env/lib/python3.13/site-packages/lightning_utilities/core/apply_func.py", line 187, in _apply_to_collection_slow
+    return elem_type(*out) if is_namedtuple_ else elem_type(out)
+                                                  ~~~~~~~~~^^^^^
+  File "/expanse/lustre/scratch/zonca/temp_project/openfold3_mcl1/env/lib/python3.13/site-packages/biotite/structure/atoms.py", line 727, in __init__
+    super().__init__(length)
+    ~~~~~~~~~~~~~~~~^^^^^^^^
+  File "/expanse/lustre/scratch/zonca/temp_project/openfold3_mcl1/env/lib/python3.13/site-packages/biotite/structure/atoms.py", line 72, in __init__
+    self.add_annotation("chain_id", dtype="U4")
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/expanse/lustre/scratch/zonca/temp_project/openfold3_mcl1/env/lib/python3.13/site-packages/biotite/structure/atoms.py", line 134, in add_annotation
+    self._annot[str(category)] = np.zeros(self._array_length, dtype=dtype)
+                                 ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: maximum supported dimension for an ndarray is currently 64, found 5153
