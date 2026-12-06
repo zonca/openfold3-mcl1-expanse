@@ -25,6 +25,13 @@ ColabFold server (--use-msa-server=true), 1x V100 32 GB, gpu-shared
 partition, 4 h request, Slurm account redacted (see the Foundry benchmark
 record).
 
+Amendment (2026-12-06, before any run started): the walltime request is
+reduced from 4 h to 90 min. The job never started in 2 h of queueing
+because the 4 h request could not backfill among the multi-day requests in
+the gpu-shared queue; the estimated work is 20-45 min and criterion 5
+already bounds a successful run at 90 min, so the shorter request enforces
+the pre-registration rather than changing it. No criterion is altered.
+
 ## Success criteria
 
 1. **Completion**: 15 of 15 predictions (3 queries x 5 samples) complete,
