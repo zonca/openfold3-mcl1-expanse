@@ -11,6 +11,7 @@ in `env_freeze_2026-12-05.txt`.
 | log | job | partition | what it shows |
 |---|---|---|---|
 | `smoke_repro_56265204.out/.err` | 56265204 | gpu-debug | smoke-test reproduction with openfold3 0.5.1 + OpenBind-0: 5/5 structures, 207.4 s prediction |
+| `msa_offline_56309625.out/.err` | 56309625 | gpu-debug | offline MSA test with the Zenodo v1.3 archive (msas_colabfold_2026-12-07.tar.gz): 5/5 predictions from local alignments with api.colabfold.com unreachable from the node, avg_plddt 73.6-74.7 |
 | `miniset_56279088.out/.err` | 56279088 | gpu-debug | pre-registered mini-benchmark (MSA-free per amendment 2): 15/15 predictions in 11 min |
 | `probe_56278933.out` | 56278933 | gpu-debug | ColabFold MSA server reachability probe from a compute node: both endpoints time out (the reason for amendment 2) |
 

@@ -1,0 +1,35 @@
+=== egress check (expected: unreachable) ===
+api.colabfold.com HTTP 000
+api.colabfold.com UNREACHABLE (as expected on compute nodes)
+=== archive contents ===
+main
+mappings
+paired
+query_msa.json
+raw
+template
+main MSA: ['mcl1_msas/main/0a0d9478f6b376b440ee23fe0b5e3296d32221b523ac31cfd2ff7e763b2cb468.npz']
+template alignment: mcl1_msas/template/0a0d9478f6b376b440ee23fe0b5e3296d32221b523ac31cfd2ff7e763b2cb468/colabfold_template.m8
+=== node/GPU check ===
+exp-7-59
+torch 2.14.1+cu126 cuda 12.6 available True
+devices 1 sm (7, 0)
+=== PREDICT: MCL1 1 seed x 5 samples, MSAs from the local archive, no server ===
+Predicting: |          | 0/? [00:00<?, ?s/it]Predicting: |          | 0/? [00:00<?, ?s/it]Predicting DataLoader 0:   0%|          | 0/1 [00:00<?, ?s/it]Predicting DataLoader 0: 100%|██████████| 1/1 [03:02<00:00, 182.62s/it]Predicting DataLoader 0: 100%|██████████| 1/1 [03:05<00:00, 185.05s/it]
+
+==================================================
+    PREDICTION SUMMARY (COMPLETE)    
+==================================================
+Total Queries Processed: 1
+  - Successful Queries:  1
+  - Failed Queries:      0
+==================================================
+
+Removing empty log directory...
+=== DONE ===
+total 116
+-rw-r--r-- 1 zonca sds166    273 Dec  7 10:15 summary.txt
+drwxr-xr-x 3 zonca sds166 116736 Dec  7 10:15 mcl1
+-rw-r--r-- 1 zonca sds166   3363 Dec  7 10:12 inference_query_set.json
+-rw-r--r-- 1 zonca sds166   7054 Dec  7 10:12 experiment_config.json
+-rw-r--r-- 1 zonca sds166  60382 Dec  7 10:12 model_config.json

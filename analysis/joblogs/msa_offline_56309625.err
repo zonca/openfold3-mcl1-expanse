@@ -1,0 +1,10 @@
+WARNING:openfold3.entry_points.experiment_runner:Inside a SLURM allocation but not launched by srun: using the local launcher instead of SLURM rank binding. Set pl_trainer_args.cluster_environment to 'slurm' or 'local' to silence this warning, and launch with `srun --ntasks-per-node=<devices>` if SLURM should manage the ranks.
+GPU available: True (cuda), used: True
+TPU available: False, using: 0 TPU cores
+💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.
+💡 Tip: For seamless cloud uploads and versioning, try installing [litmodels](https://pypi.org/project/litmodels/) to enable LitModelCheckpoint, which syncs automatically with the Lightning model registry.
+LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [0]
+/expanse/lustre/scratch/zonca/temp_project/openfold3_mcl1/env/lib/python3.13/site-packages/pytorch_lightning/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+[rank: 0] Seed set to 42
+/expanse/lustre/scratch/zonca/temp_project/openfold3_mcl1/env/lib/python3.13/site-packages/openfold3/core/model/primitives/attention.py:674: UserWarning: OpenFold3 Triton evoformer kernel is running on a non-HIP backend with default, untuned Triton config (AMD MFMA / waves_per_eu tunings disabled). Correctness holds; performance is not tuned for this backend.
+  o = _kernel(q, k, v, biases[0], biases[1], has_pair_bias)
